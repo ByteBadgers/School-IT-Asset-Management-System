@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Return Asset | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Return Asset</h1>
+        <p class="page-subtitle">Complete the return process for this assigned device.</p>
+    </div>
+</div>
+
+<div class="card custom-card form-card">
+    <div class="card-header custom-card-header">
+        Return Details
+    </div>
+    <div class="card-body">
+        <div class="mb-4">
+            <p><strong>Asset:</strong> {{ assignment.AssetTag }} - {{ assignment.DeviceName }}</p>
+            <p><strong>Assigned To:</strong> {{ assignment.FullName }}</p>
+            <p><strong>Assigned Date:</strong> {{ assignment.AssignedDate }}</p>
+        </div>
+
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="returned_date" class="form-label">Returned Date</label>
+                    <input type="date" class="form-control" id="returned_date" name="returned_date" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="condition_in" class="form-label">Condition In</label>
+                    <input type="text" class="form-control" id="condition_in" name="condition_in" placeholder="Good, damaged, missing charger, etc.">
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                <a href="{{ url_for('assignments') }}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary custom-btn">Return Asset</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

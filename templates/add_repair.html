@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Add Repair Ticket | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Add Repair Ticket</h1>
+        <p class="page-subtitle">Create a new repair record for an asset.</p>
+    </div>
+</div>
+
+<div class="card custom-card form-card">
+    <div class="card-header custom-card-header">
+        Repair Ticket Details
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="asset_id" class="form-label">Asset</label>
+                    <select class="form-select" id="asset_id" name="asset_id" required>
+                        <option value="">Select an asset</option>
+                        {% for asset in assets %}
+                        <option value="{{ asset.AssetID }}">
+                            {{ asset.AssetTag }} - {{ asset.DeviceName }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="ticket_status" class="form-label">Repair Status</label>
+                    <select class="form-select" id="ticket_status" name="ticket_status" required>
+                        <option value="">Select a status</option>
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="date_reported" class="form-label">Date Reported</label>
+                    <input type="date" class="form-control" id="date_reported" name="date_reported" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="date_resolved" class="form-label">Date Resolved</label>
+                    <input type="date" class="form-control" id="date_resolved" name="date_resolved">
+                </div>
+
+                <div class="col-12">
+                    <label for="issue_description" class="form-label">Issue Description</label>
+                    <textarea class="form-control" id="issue_description" name="issue_description" rows="4" required></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label for="resolution_notes" class="form-label">Resolution Notes</label>
+                    <textarea class="form-control" id="resolution_notes" name="resolution_notes" rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                <a href="{{ url_for('repairs') }}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary custom-btn">Save Repair Ticket</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

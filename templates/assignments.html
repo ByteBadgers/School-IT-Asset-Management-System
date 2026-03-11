@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Assignments | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-flex">
+    <div>
+        <h1 class="page-title">Assignments</h1>
+        <p class="page-subtitle">Track which assets are assigned to which users.</p>
+    </div>
+
+    <a href="{{ url_for('add_assignment') }}" class="btn btn-primary custom-btn">
+        + Assign Asset
+    </a>
+</div>
+
+<div class="card custom-card">
+    <div class="card-header custom-card-header">
+        Assignment History
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Asset Tag</th>
+                        <th>Device Name</th>
+                        <th>Assigned To</th>
+                        <th>Assigned Date</th>
+                        <th>Returned Date</th>
+                        <th>Condition Out</th>
+                        <th>Condition In</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for assignment in assignments %}
+                    <tr>
+<td>
+    <a href="{{ url_for('asset_detail', asset_id=assignment.AssetID) }}" class="asset-link">
+        {{ assignment.AssetTag }}
+    </a>
+</td>
+                        <td>{{ assignment.DeviceName }}</td>
+                        <td>{{ assignment.FullName }}</td>
+                        <td>{{ assignment.AssignedDate }}</td>
+                        <td>{{ assignment.ReturnedDate or 'Currently Assigned' }}</td>
+                        <td>{{ assignment.ConditionOut or 'N/A' }}</td>
+                        <td>{{ assignment.ConditionIn or 'N/A' }}</td>
+                        <td>{{ assignment.AssignmentNotes or 'N/A' }}</td>
+                        <td>
+                            {% if not assignment.ReturnedDate %}
+                            <a href="{{ url_for('return_assignment', assignment_id=assignment.AssignmentID) }}"
+                               class="btn btn-sm btn-outline-success">
+                                Return
+                            </a>
+                            {% else %}
+                            <span class="text-muted">Completed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not assignments %}
+                    <tr>
+                        <td colspan="9" class="text-center py-4">No assignments found.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

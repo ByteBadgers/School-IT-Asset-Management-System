@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Add Asset | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Add Asset</h1>
+        <p class="page-subtitle">Enter a new device into the school IT asset inventory.</p>
+    </div>
+</div>
+
+<div class="card custom-card form-card">
+    <div class="card-header custom-card-header">
+        New Asset Details
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="asset_tag" class="form-label">Asset Tag</label>
+                    <input type="text" class="form-control" id="asset_tag" name="asset_tag" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="serial_number" class="form-label">Serial Number</label>
+                    <input type="text" class="form-control" id="serial_number" name="serial_number" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="device_name" class="form-label">Device Name</label>
+                    <input type="text" class="form-control" id="device_name" name="device_name" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="model" class="form-label">Model</label>
+                    <input type="text" class="form-control" id="model" name="model" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="manufacturer" class="form-label">Manufacturer</label>
+                    <input type="text" class="form-control" id="manufacturer" name="manufacturer" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="category_id" class="form-label">Category</label>
+                    <select class="form-select" id="category_id" name="category_id" required>
+                        <option value="">Select a category</option>
+                        {% for category in categories %}
+                        <option value="{{ category.CategoryID }}">{{ category.CategoryName }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="status_id" class="form-label">Status</label>
+                    <select class="form-select" id="status_id" name="status_id" required>
+                        <option value="">Select a status</option>
+                        {% for status in statuses %}
+                        <option value="{{ status.StatusID }}">{{ status.StatusName }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="purchase_date" class="form-label">Purchase Date</label>
+                    <input type="date" class="form-control" id="purchase_date" name="purchase_date">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="warranty_expiration" class="form-label">Warranty Expiration</label>
+                    <input type="date" class="form-control" id="warranty_expiration" name="warranty_expiration">
+                </div>
+
+                <div class="col-12">
+                    <label for="notes" class="form-label">Notes</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                <a href="{{ url_for('assets') }}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary custom-btn">Save Asset</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

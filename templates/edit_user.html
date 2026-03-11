@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Edit User | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edit User</h1>
+        <p class="page-subtitle">Update the selected user record.</p>
+    </div>
+</div>
+
+<div class="card custom-card form-card">
+    <div class="card-header custom-card-header">
+        Edit User Details
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="first_name" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="first_name" name="first_name" value="{{ user.FirstName }}" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="last_name" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="last_name" name="last_name" value="{{ user.LastName }}" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ user.Email }}" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="role" class="form-label">Role</label>
+                    <input type="text" class="form-control" id="role" name="role" value="{{ user.Role }}" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="department" class="form-label">Department</label>
+                    <input type="text" class="form-control" id="department" name="department" value="{{ user.Department or '' }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" class="form-control" id="location" name="location" value="{{ user.Location or '' }}">
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                <a href="{{ url_for('users') }}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary custom-btn">Update User</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-flex">
+    <div>
+        <h1 class="page-title">IT Asset Dashboard</h1>
+        <p class="page-subtitle">Overview of school technology inventory and lifecycle status.</p>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('add_asset') }}" class="btn btn-primary custom-btn">+ Add Asset</a>
+        <a href="{{ url_for('add_assignment') }}" class="btn btn-outline-primary">+ Assign Asset</a>
+        <a href="{{ url_for('add_repair') }}" class="btn btn-outline-primary">+ Repair Ticket</a>
+        <a href="{{ url_for('add_user') }}" class="btn btn-outline-primary">+ Add User</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <h3 class="stat-number">{{ total_assets }}</h3>
+            <p class="stat-label">Total Assets</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <h3 class="stat-number">{{ available_assets }}</h3>
+            <p class="stat-label">Available</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <h3 class="stat-number">{{ assigned_assets }}</h3>
+            <p class="stat-label">Assigned</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <h3 class="stat-number">{{ repair_assets }}</h3>
+            <p class="stat-label">In Repair</p>
+        </div>
+    </div>
+</div>
+
+<div class="card custom-card mb-4">
+    <div class="card-header custom-card-header">
+        Recently Added Assets
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Asset Tag</th>
+                        <th>Device Name</th>
+                        <th>Model</th>
+                        <th>Manufacturer</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for asset in recent_assets %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('asset_detail', asset_id=asset.AssetID) }}" class="asset-link">
+                                {{ asset.AssetTag }}
+                            </a>
+                        </td>
+                        <td>{{ asset.DeviceName }}</td>
+                        <td>{{ asset.Model }}</td>
+                        <td>{{ asset.Manufacturer }}</td>
+                        <td>{{ asset.CategoryName }}</td>
+                        <td>
+                            {% set status = asset.StatusName|lower %}
+                            <span class="status-badge
+                                {% if status == 'available' %}status-available
+                                {% elif status == 'assigned' %}status-assigned
+                                {% elif status == 'in repair' %}status-repair
+                                {% elif status == 'retired' %}status-retired
+                                {% else %}status-default
+                                {% endif %}">
+                                {{ asset.StatusName }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not recent_assets %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4">No recent assets found.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card custom-card h-100">
+            <div class="card-header custom-card-header">
+                Recent Assignments
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Asset</th>
+                                <th>User</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for assignment in recent_assignments %}
+                            <tr>
+                                <td>
+                                    <a href="{{ url_for('asset_detail', asset_id=assignment.AssetID) }}" class="asset-link">
+                                        {{ assignment.AssetTag }}
+                                    </a>
+                                </td>
+                                <td>{{ assignment.FullName }}</td>
+                                <td>{{ assignment.AssignedDate }}</td>
+                            </tr>
+                            {% endfor %}
+
+                            {% if not recent_assignments %}
+                            <tr>
+                                <td colspan="3" class="text-center py-4">No recent assignments found.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card custom-card h-100">
+            <div class="card-header custom-card-header">
+                Open Repair Tickets
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Asset</th>
+                                <th>Issue</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for repair in open_repairs %}
+                            <tr>
+                                <td>
+                                    <a href="{{ url_for('asset_detail', asset_id=repair.AssetID) }}" class="asset-link">
+                                        {{ repair.AssetTag }}
+                                    </a>
+                                </td>
+                                <td>{{ repair.IssueDescription }}</td>
+                                <td>
+                                    {% set repair_status = repair.TicketStatus|lower %}
+                                    <span class="status-badge
+                                        {% if repair_status == 'open' %}status-repair
+                                        {% elif repair_status == 'in progress' %}status-assigned
+                                        {% elif repair_status == 'closed' %}status-available
+                                        {% else %}status-default
+                                        {% endif %}">
+                                        {{ repair.TicketStatus }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+
+                            {% if not open_repairs %}
+                            <tr>
+                                <td colspan="3" class="text-center py-4">No open repair tickets found.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

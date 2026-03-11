@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Assign Asset | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Assign Asset</h1>
+        <p class="page-subtitle">Assign an available device to a user.</p>
+    </div>
+</div>
+
+<div class="card custom-card form-card">
+    <div class="card-header custom-card-header">
+        Assignment Details
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="asset_id" class="form-label">Available Asset</label>
+                    <select class="form-select" id="asset_id" name="asset_id" required>
+                        <option value="">Select an asset</option>
+                        {% for asset in assets %}
+                        <option value="{{ asset.AssetID }}">
+                            {{ asset.AssetTag }} - {{ asset.DeviceName }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="user_id" class="form-label">Assign To</label>
+                    <select class="form-select" id="user_id" name="user_id" required>
+                        <option value="">Select a user</option>
+                        {% for user in users %}
+                        <option value="{{ user.UserID }}">
+                            {{ user.FirstName }} {{ user.LastName }} ({{ user.Role }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="assigned_date" class="form-label">Assigned Date</label>
+                    <input type="date" class="form-control" id="assigned_date" name="assigned_date" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="condition_out" class="form-label">Condition Out</label>
+                    <input type="text" class="form-control" id="condition_out" name="condition_out" placeholder="Good, minor scratches, etc.">
+                </div>
+
+                <div class="col-12">
+                    <label for="assignment_notes" class="form-label">Notes</label>
+                    <textarea class="form-control" id="assignment_notes" name="assignment_notes" rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                <a href="{{ url_for('assignments') }}" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary custom-btn">Assign Asset</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

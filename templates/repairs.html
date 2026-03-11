@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Repair Tickets | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-flex">
+    <div>
+        <h1 class="page-title">Repair Tickets</h1>
+        <p class="page-subtitle">Track reported device issues, repair progress, and resolutions.</p>
+    </div>
+
+    <a href="{{ url_for('add_repair') }}" class="btn btn-primary custom-btn">
+        + Add Repair Ticket
+    </a>
+</div>
+
+<div class="card custom-card">
+    <div class="card-header custom-card-header">
+        Repair Ticket Log
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Asset Tag</th>
+                        <th>Device Name</th>
+                        <th>Issue</th>
+                        <th>Date Reported</th>
+                        <th>Date Resolved</th>
+                        <th>Status</th>
+                        <th>Resolution Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for repair in repairs %}
+                    <tr>
+                        <td>{{ repair.TicketID }}</td>
+<td>
+    <a href="{{ url_for('asset_detail', asset_id=repair.AssetID) }}" class="asset-link">
+        {{ repair.AssetTag }}
+    </a>
+</td>
+                        <td>{{ repair.DeviceName }}</td>
+                        <td>{{ repair.IssueDescription }}</td>
+                        <td>{{ repair.DateReported }}</td>
+                        <td>{{ repair.DateResolved or 'Open' }}</td>
+                        <td>
+                            {% set repair_status = repair.TicketStatus|lower %}
+                            <span class="status-badge
+                                {% if repair_status == 'open' %}status-repair
+                                {% elif repair_status == 'in progress' %}status-assigned
+                                {% elif repair_status == 'closed' %}status-available
+                                {% else %}status-default
+                                {% endif %}">
+                                {{ repair.TicketStatus }}
+                            </span>
+                        </td>
+                        <td>{{ repair.ResolutionNotes or 'N/A' }}</td>
+                        <td>
+                            <a href="{{ url_for('edit_repair', ticket_id=repair.TicketID) }}" class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not repairs %}
+                    <tr>
+                        <td colspan="9" class="text-center py-4">No repair tickets found.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Asset Details | IT Asset Management{% endblock %}
+
+{% block content %}
+<div class="page-header page-header-flex">
+    <div>
+        <h1 class="page-title">Asset Details</h1>
+        <p class="page-subtitle">Detailed asset record, assignment history, and repair history.</p>
+    </div>
+
+    <a href="{{ url_for('assets') }}" class="btn btn-outline-secondary">Back to Assets</a>
+</div>
+
+<div class="card custom-card mb-4">
+    <div class="card-header custom-card-header">
+        {{ asset.AssetTag }} - {{ asset.DeviceName }}
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <strong>Serial Number:</strong><br>
+                {{ asset.SerialNumber }}
+            </div>
+            <div class="col-md-4">
+                <strong>Model:</strong><br>
+                {{ asset.Model }}
+            </div>
+            <div class="col-md-4">
+                <strong>Manufacturer:</strong><br>
+                {{ asset.Manufacturer }}
+            </div>
+
+            <div class="col-md-4">
+                <strong>Category:</strong><br>
+                {{ asset.CategoryName }}
+            </div>
+            <div class="col-md-4">
+                <strong>Status:</strong><br>
+                {% set status = asset.StatusName|lower %}
+                <span class="status-badge
+                    {% if status == 'available' %}status-available
+                    {% elif status == 'assigned' %}status-assigned
+                    {% elif status == 'in repair' %}status-repair
+                    {% elif status == 'retired' %}status-retired
+                    {% else %}status-default
+                    {% endif %}">
+                    {{ asset.StatusName }}
+                </span>
+            </div>
+           <div class="col-md-4">
+    <strong>Currently Assigned To:</strong><br>
+    {{ asset.AssignedTo or 'Unassigned' }}
+</div>
+
+<div class="col-md-4">
+    <strong>Currently Assigned To:</strong><br>
+    {{ asset.AssignedTo or 'Unassigned' }}
+</div>
+
+<div class="col-md-4">
+    <strong>Purchase Date:</strong><br>
+    {{ asset.PurchaseDate or 'N/A' }}
+</div>
+
+<div class="col-md-4">
+    <strong>Warranty Expiration:</strong><br>
+    {{ asset.WarrantyExpiration or 'N/A' }}
+</div>
+
+<div class="col-12">
+    <strong>Notes:</strong><br>
+    {{ asset.Notes or 'N/A' }}
+</div>
+</div>
+
+<div class="card custom-card mb-4">
+    <div class="card-header custom-card-header">
+        Assignment History
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Assigned Date</th>
+                        <th>Returned Date</th>
+                        <th>Condition Out</th>
+                        <th>Condition In</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for assignment in assignment_history %}
+                    <tr>
+                        <td>{{ assignment.FullName }}</td>
+                        <td>{{ assignment.Role }}</td>
+                        <td>{{ assignment.AssignedDate }}</td>
+                        <td>{{ assignment.ReturnedDate or 'Currently Assigned' }}</td>
+                        <td>{{ assignment.ConditionOut or 'N/A' }}</td>
+                        <td>{{ assignment.ConditionIn or 'N/A' }}</td>
+                        <td>{{ assignment.AssignmentNotes or 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not assignment_history %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">No assignment history found.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card custom-card">
+    <div class="card-header custom-card-header">
+        Repair History
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Issue</th>
+                        <th>Date Reported</th>
+                        <th>Date Resolved</th>
+                        <th>Status</th>
+                        <th>Resolution Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for repair in repair_history %}
+                    <tr>
+                        <td>{{ repair.TicketID }}</td>
+                        <td>{{ repair.IssueDescription }}</td>
+                        <td>{{ repair.DateReported }}</td>
+                        <td>{{ repair.DateResolved or 'Open' }}</td>
+                        <td>
+                            {% set repair_status = repair.TicketStatus|lower %}
+                            <span class="status-badge
+{% if repair_status == 'open' %}status-repair
+{% elif repair_status == 'in progress' %}status-assigned
+{% elif repair_status == 'closed' %}status-available
+{% else %}status-default
+{% endif %}
+                                {{ repair.TicketStatus }}
+                            </span>
+                        </td>
+                        <td>{{ repair.ResolutionNotes or 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not repair_history %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4">No repair history found.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
